@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OG Image Template - みいだし.fm</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=Chakra+Petch:wght@400;500;600;700&family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .og-image {
+            width: 1200px;
+            height: 630px;
+            background: #1a1d3a;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Background Keywords */
+        .keywords {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            opacity: 0.3;
+        }
+
+        .keyword {
+            position: absolute;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 16px;
+            font-weight: 300;
+            color: rgba(126, 217, 87, 0.4);
+            white-space: nowrap;
+        }
+
+        /* Position keywords in a scattered pattern */
+        .keyword:nth-child(1) { top: 5%; left: 5%; }
+        .keyword:nth-child(2) { top: 8%; left: 85%; }
+        .keyword:nth-child(3) { top: 15%; left: 15%; }
+        .keyword:nth-child(4) { top: 18%; left: 70%; }
+        .keyword:nth-child(5) { top: 25%; left: 5%; }
+        .keyword:nth-child(6) { top: 30%; left: 90%; }
+        .keyword:nth-child(7) { top: 40%; left: 10%; }
+        .keyword:nth-child(8) { top: 45%; left: 85%; }
+        .keyword:nth-child(9) { top: 55%; left: 8%; }
+        .keyword:nth-child(10) { top: 60%; left: 75%; }
+        .keyword:nth-child(11) { top: 70%; left: 12%; }
+        .keyword:nth-child(12) { top: 75%; left: 88%; }
+        .keyword:nth-child(13) { top: 85%; left: 5%; }
+        .keyword:nth-child(14) { top: 90%; left: 80%; }
+        .keyword:nth-child(15) { top: 12%; left: 45%; }
+        .keyword:nth-child(16) { top: 35%; left: 50%; }
+        .keyword:nth-child(17) { top: 65%; left: 45%; }
+        .keyword:nth-child(18) { top: 80%; left: 40%; }
+
+        /* Main Content */
+        .content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 60px;
+        }
+
+        /* Magnifier Icon */
+        .magnifier {
+            margin: 0 auto 40px;
+            width: 200px;
+            height: 200px;
+        }
+
+        .magnifier svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 10px 40px rgba(126, 217, 87, 0.4));
+        }
+
+        /* Title */
+        .title {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 110px;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 20px;
+            letter-spacing: 0.05em;
+            line-height: 1.1;
+        }
+
+        .title-dot {
+            color: #7ed957;
+            font-family: 'Syne', sans-serif;
+        }
+
+        /* Tagline */
+        .tagline {
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 32px;
+            font-weight: 600;
+            color: #7ed957;
+            text-transform: lowercase;
+            letter-spacing: -0.02em;
+            margin-bottom: 30px;
+        }
+
+        /* Subtitle */
+        .subtitle {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 24px;
+            font-weight: 500;
+            color: #a0a3bd;
+        }
+
+        /* Corner Accent */
+        .corner-accent {
+            position: absolute;
+            bottom: 30px;
+            right: 40px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: #7ed957;
+        }
+
+        /* Grid Pattern Overlay */
+        .grid-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                repeating-linear-gradient(0deg, rgba(126, 217, 87, 0.03) 0px, rgba(126, 217, 87, 0.03) 1px, transparent 1px, transparent 50px),
+                repeating-linear-gradient(90deg, rgba(126, 217, 87, 0.03) 0px, rgba(126, 217, 87, 0.03) 1px, transparent 1px, transparent 50px);
+            pointer-events: none;
+        }
+
+        /* Instructions */
+        .instructions {
+            margin-top: 40px;
+            color: #7ed957;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 16px;
+            text-align: center;
+            background: rgba(26, 29, 58, 0.9);
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 1200px;
+        }
+
+        .instructions h3 {
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .instructions ol {
+            text-align: left;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .instructions code {
+            background: rgba(126, 217, 87, 0.2);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <!-- OG Image Canvas -->
+    <div class="og-image" id="ogImage">
+        <!-- Grid Pattern -->
+        <div class="grid-pattern"></div>
+
+        <!-- Background Keywords -->
+        <div class="keywords">
+            <span class="keyword">operations</span>
+            <span class="keyword">CI/CD</span>
+            <span class="keyword">agile</span>
+            <span class="keyword">scrum</span>
+            <span class="keyword">DevRel</span>
+            <span class="keyword">cloud</span>
+            <span class="keyword">architecture</span>
+            <span class="keyword">UI/UX</span>
+            <span class="keyword">Git</span>
+            <span class="keyword">QA</span>
+            <span class="keyword">container</span>
+            <span class="keyword">database</span>
+            <span class="keyword">team</span>
+            <span class="keyword">practice</span>
+            <span class="keyword">tool</span>
+            <span class="keyword">management</span>
+            <span class="keyword">programming</span>
+            <span class="keyword">Generative AI</span>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Magnifier Icon -->
+            <div class="magnifier">
+                <svg viewBox="0 0 200 200">
+                    <circle cx="80" cy="80" r="60" fill="none" stroke="white" stroke-width="8"/>
+                    <line x1="125" y1="125" x2="180" y2="180" stroke="white" stroke-width="8" stroke-linecap="round"/>
+                    <rect x="160" y="160" width="45" height="35" fill="white" rx="4" transform="rotate(45 182.5 177.5)"/>
+                    <circle cx="80" cy="80" r="12" fill="white"/>
+                    <path d="M 80 68 Q 85 80 80 92" fill="white"/>
+                </svg>
+            </div>
+
+            <!-- Title -->
+            <h1 class="title">みいだし<span class="title-dot">.fm</span></h1>
+
+            <!-- Tagline -->
+            <p class="tagline">software development better ways</p>
+
+            <!-- Subtitle -->
+            <p class="subtitle"></p>
+        </div>
+
+        <!-- Corner Accent -->
+        <div class="corner-accent">@FORTE</div>
+    </div>
+
+    <!-- Instructions -->
+    <div class="instructions">
+        <h3>📸 OGイメージの作成方法</h3>
+        <ol>
+            <li>ブラウザでこのページを開く（フォントが読み込まれるまで待つ）</li>
+            <li>上の <strong>1200x630px</strong> のボックスをスクリーンショット</li>
+            <li><strong>og-image.png</strong> として保存</li>
+            <li>index.html の <code>&lt;head&gt;</code> に以下を追加：
+                <br><code>&lt;meta property="og:image" content="https://your-domain.com/og-image.png"&gt;</code>
+            </li>
+        </ol>
+        <p style="margin-top: 15px; opacity: 0.8;">
+            <strong>推奨ツール:</strong> Windows: Snipping Tool, Win+Shift+S | Mac: Cmd+Shift+4 | ブラウザ拡張: GoFullPage, Fireshot
+        </p>
+    </div>
+</body>
+</html>
