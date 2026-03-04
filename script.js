@@ -311,7 +311,7 @@ async function fetchEpisodes() {
             const formattedDuration = formatDuration(duration);
 
             episodes.push({
-                number: i + 1,
+                number: items.length - i,
                 title,
                 description: sanitizeHtml(description),
                 date: formattedDate,
@@ -390,7 +390,7 @@ function sanitizeHtml(html) {
     tmp.innerHTML = html;
 
     // Allowed tags
-    const allowedTags = ['strong', 'b', 'em', 'i', 'br', 'p', 'a', 'ul', 'ol', 'li', 'span'];
+    const allowedTags = ['strong', 'b', 'em', 'i', 'br', 'p', 'ul', 'ol', 'li', 'span'];
 
     // Remove disallowed tags but keep their text content
     const allElements = tmp.querySelectorAll('*');
@@ -410,8 +410,11 @@ function sanitizeHtml(html) {
 
 // Create episode card HTML
 function createEpisodeCard(episode) {
-    const article = document.createElement('article');
+    const article = document.createElement('a');
     article.className = 'episode-card reveal';
+    article.href = 'https://podcasts.apple.com/us/podcast/みいだし-fm/id1877473851';
+    article.target = '_blank';
+    article.rel = 'noopener noreferrer';
 
     article.innerHTML = `
         <div class="episode-number">EP.${episode.number.toString().padStart(2, '0')}</div>
@@ -430,6 +433,44 @@ function createEpisodeCard(episode) {
     return article;
 }
 
+// Floating Contact Button Behavior
+function initFloatingContactButton() {
+    const floatingButton = document.querySelector('.floating-contact-button');
+    if (!floatingButton) return;
+
+    let lastScroll = 0;
+    let ticking = false;
+
+    window.addEventListener('scroll', () => {
+        lastScroll = window.pageYOffset;
+
+        if (!ticking) {
+            window.requestAnimationFrame(() => {
+                // Hide button when at the very top of the page
+                if (lastScroll < 100) {
+                    floatingButton.style.opacity = '0';
+                    floatingButton.style.pointerEvents = 'none';
+                } else {
+                    floatingButton.style.opacity = '1';
+                    floatingButton.style.pointerEvents = 'auto';
+                }
+
+                ticking = false;
+            });
+
+            ticking = true;
+        }
+    });
+
+    // Keyboard accessibility
+    floatingButton.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            floatingButton.click();
+        }
+    });
+}
+
 // Initialize everything when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
     initFloatingKeywords();
@@ -438,6 +479,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initPlatformCards();
     initParallax();
     addBackgroundPattern();
+    initFloatingContactButton();
 
     // Fetch episodes from RSS feed
     fetchEpisodes();
